@@ -1,0 +1,17 @@
+body {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  backdrop-filter: blur(20px);
+  color: #1e293b;
+  width: 100%;
+  /* max-width: 1520.8px; */
+}
+
+.navbar .nav-link {
+  color: #fff;
+  transition: color 0.2s ease-in-out;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #f39c12 !important;
+}

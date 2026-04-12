@@ -1,0 +1,730 @@
+.sensor-card {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  width: 397px;
+  height: 100px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.sensor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.1);
+}
+
+.sensor-card.selected.theme-red {
+  border: 2px solid #ef4444;
+}
+.sensor-card.selected.theme-blue {
+  border: 2px solid #3b82f6;
+}
+.sensor-card.selected.theme-yellow {
+  border: 2px solid #f59e0b;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 2;
+}
+
+.card-icon {
+  font-size: 28px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.value-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.unit-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* ============================================================
+   🌡️ HEAT SHIMMER EFFECT — Temperature
+   Soft rising heat distortion + warm glowing particles
+   ============================================================ */
+
+.effect-heat-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Warm amber glow pool at bottom */
+.effect-heat-container::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background:
+    radial-gradient(
+      ellipse 70% 100% at 30% 100%,
+      rgba(251, 146, 60, 0.35) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 100% at 75% 100%,
+      rgba(239, 68, 68, 0.25) 0%,
+      transparent 65%
+    );
+  animation: heatGlowPulse 3s ease-in-out infinite alternate;
+}
+
+/* Top fade — so particles dissolve before hitting card top */
+.effect-heat-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Rising heat particles ── */
+.heat-particle {
+  position: absolute;
+  bottom: var(--b, 4px);
+  left: var(--x, 20%);
+  width: var(--s, 8px);
+  height: var(--s, 8px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 146, 60, var(--op, 0.7)) 0%,
+    rgba(239, 68, 68, calc(var(--op, 0.7) * 0.4)) 50%,
+    transparent 75%
+  );
+  filter: blur(var(--blur, 3px));
+  animation:
+    particleRise var(--dur, 3s) ease-in infinite var(--delay, 0s),
+    particleWobble var(--wdur, 1.8s) ease-in-out infinite var(--delay, 0s);
+}
+
+/* Positions, sizes, timings */
+.heat-particle:nth-child(1) {
+  --x: 5%;
+  --s: 7px;
+  --op: 0.65;
+  --blur: 2.5px;
+  --dur: 2.8s;
+  --wdur: 1.6s;
+  --delay: 0s;
+  --b: 6px;
+}
+.heat-particle:nth-child(2) {
+  --x: 12%;
+  --s: 10px;
+  --op: 0.5;
+  --blur: 4px;
+  --dur: 3.5s;
+  --wdur: 2.1s;
+  --delay: 0.6s;
+  --b: 2px;
+}
+.heat-particle:nth-child(3) {
+  --x: 20%;
+  --s: 6px;
+  --op: 0.72;
+  --blur: 2px;
+  --dur: 2.5s;
+  --wdur: 1.4s;
+  --delay: 1.2s;
+  --b: 5px;
+}
+.heat-particle:nth-child(4) {
+  --x: 28%;
+  --s: 12px;
+  --op: 0.42;
+  --blur: 5px;
+  --dur: 3.8s;
+  --wdur: 2.4s;
+  --delay: 0.3s;
+  --b: 3px;
+}
+.heat-particle:nth-child(5) {
+  --x: 36%;
+  --s: 8px;
+  --op: 0.6;
+  --blur: 3px;
+  --dur: 3.1s;
+  --wdur: 1.9s;
+  --delay: 1.7s;
+  --b: 6px;
+}
+.heat-particle:nth-child(6) {
+  --x: 44%;
+  --s: 9px;
+  --op: 0.55;
+  --blur: 3.5px;
+  --dur: 2.7s;
+  --wdur: 1.7s;
+  --delay: 0.8s;
+  --b: 2px;
+}
+.heat-particle:nth-child(7) {
+  --x: 53%;
+  --s: 7px;
+  --op: 0.68;
+  --blur: 2.5px;
+  --dur: 3.2s;
+  --wdur: 2s;
+  --delay: 0.4s;
+  --b: 4px;
+}
+.heat-particle:nth-child(8) {
+  --x: 61%;
+  --s: 11px;
+  --op: 0.45;
+  --blur: 4.5px;
+  --dur: 3.6s;
+  --wdur: 2.2s;
+  --delay: 1.4s;
+  --b: 3px;
+}
+.heat-particle:nth-child(9) {
+  --x: 69%;
+  --s: 7px;
+  --op: 0.62;
+  --blur: 2.5px;
+  --dur: 2.9s;
+  --wdur: 1.8s;
+  --delay: 0.9s;
+  --b: 6px;
+}
+.heat-particle:nth-child(10) {
+  --x: 77%;
+  --s: 9px;
+  --op: 0.52;
+  --blur: 3.5px;
+  --dur: 3.3s;
+  --wdur: 2.1s;
+  --delay: 0.2s;
+  --b: 2px;
+}
+.heat-particle:nth-child(11) {
+  --x: 85%;
+  --s: 6px;
+  --op: 0.7;
+  --blur: 2px;
+  --dur: 2.6s;
+  --wdur: 1.5s;
+  --delay: 1.9s;
+  --b: 5px;
+}
+.heat-particle:nth-child(12) {
+  --x: 92%;
+  --s: 10px;
+  --op: 0.48;
+  --blur: 4px;
+  --dur: 3.4s;
+  --wdur: 2.3s;
+  --delay: 0.7s;
+  --b: 3px;
+}
+
+/* ── Large soft "heat bloom" blobs — slow, dreamy ── */
+.heat-bloom {
+  position: absolute;
+  bottom: var(--b, 0px);
+  left: var(--x, 20%);
+  width: var(--s, 50px);
+  height: var(--s, 50px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 146, 60, var(--op, 0.18)) 0%,
+    transparent 68%
+  );
+  filter: blur(var(--blur, 12px));
+  animation: bloomRise var(--dur, 5s) ease-in-out infinite var(--delay, 0s);
+}
+
+.heat-bloom:nth-child(13) {
+  --x: 8%;
+  --s: 55px;
+  --op: 0.2;
+  --blur: 14px;
+  --dur: 5.2s;
+  --delay: 0s;
+  --b: 0px;
+}
+.heat-bloom:nth-child(14) {
+  --x: 38%;
+  --s: 48px;
+  --op: 0.16;
+  --blur: 12px;
+  --dur: 6s;
+  --delay: 1.8s;
+  --b: 2px;
+}
+.heat-bloom:nth-child(15) {
+  --x: 66%;
+  --s: 60px;
+  --op: 0.14;
+  --blur: 16px;
+  --dur: 5.6s;
+  --delay: 3.5s;
+  --b: 0px;
+}
+
+/* Particle rises and shrinks as it fades */
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-52px) scale(0.75);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-88px) scale(0.35);
+    opacity: 0;
+  }
+}
+
+/* Gentle left-right sway */
+@keyframes particleWobble {
+  0% {
+    margin-left: 0px;
+  }
+  25% {
+    margin-left: 6px;
+  }
+  50% {
+    margin-left: -4px;
+  }
+  75% {
+    margin-left: 7px;
+  }
+  100% {
+    margin-left: 0px;
+  }
+}
+
+/* Bloom drifts up softly */
+@keyframes bloomRise {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(-40px) scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-85px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes heatGlowPulse {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   💧 RAIN EFFECT — Humidity
+   Dense rain streaks + puddle splash at bottom
+   ============================================================ */
+
+.effect-rain-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Fog/mist at bottom */
+.effect-rain-container::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(to top, rgba(59, 130, 246, 0.3), transparent);
+  animation: mistPulse 2.5s ease-in-out infinite alternate;
+}
+
+/* Ripple ring at bottom */
+.effect-rain-container::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 14px;
+  border: 1.5px solid rgba(59, 130, 246, 0.45);
+  border-radius: 50%;
+  animation: rippleExpand 1.8s ease-out infinite;
+}
+
+.rain-drop {
+  position: absolute;
+  top: -20px;
+  width: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.75));
+  animation: rainFall var(--dur, 0.9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  height: var(--h, 14px);
+  left: var(--x, 10%);
+}
+
+/* 18 drops across the card */
+.rain-drop:nth-child(1) {
+  --x: 4%;
+  --h: 16px;
+  --dur: 0.85s;
+  --delay: 0s;
+}
+.rain-drop:nth-child(2) {
+  --x: 9%;
+  --h: 12px;
+  --dur: 1.1s;
+  --delay: 0.3s;
+}
+.rain-drop:nth-child(3) {
+  --x: 15%;
+  --h: 18px;
+  --dur: 0.78s;
+  --delay: 0.1s;
+}
+.rain-drop:nth-child(4) {
+  --x: 21%;
+  --h: 14px;
+  --dur: 0.95s;
+  --delay: 0.5s;
+}
+.rain-drop:nth-child(5) {
+  --x: 27%;
+  --h: 20px;
+  --dur: 0.82s;
+  --delay: 0.2s;
+}
+.rain-drop:nth-child(6) {
+  --x: 33%;
+  --h: 13px;
+  --dur: 1.05s;
+  --delay: 0.7s;
+}
+.rain-drop:nth-child(7) {
+  --x: 39%;
+  --h: 17px;
+  --dur: 0.88s;
+  --delay: 0.4s;
+}
+.rain-drop:nth-child(8) {
+  --x: 45%;
+  --h: 11px;
+  --dur: 1.15s;
+  --delay: 0.05s;
+}
+.rain-drop:nth-child(9) {
+  --x: 51%;
+  --h: 19px;
+  --dur: 0.8s;
+  --delay: 0.6s;
+}
+.rain-drop:nth-child(10) {
+  --x: 57%;
+  --h: 14px;
+  --dur: 0.93s;
+  --delay: 0.25s;
+}
+.rain-drop:nth-child(11) {
+  --x: 63%;
+  --h: 16px;
+  --dur: 1s;
+  --delay: 0.45s;
+}
+.rain-drop:nth-child(12) {
+  --x: 69%;
+  --h: 12px;
+  --dur: 0.87s;
+  --delay: 0.8s;
+}
+.rain-drop:nth-child(13) {
+  --x: 74%;
+  --h: 18px;
+  --dur: 1.08s;
+  --delay: 0.15s;
+}
+.rain-drop:nth-child(14) {
+  --x: 79%;
+  --h: 15px;
+  --dur: 0.83s;
+  --delay: 0.55s;
+}
+.rain-drop:nth-child(15) {
+  --x: 84%;
+  --h: 20px;
+  --dur: 0.9s;
+  --delay: 0.35s;
+}
+.rain-drop:nth-child(16) {
+  --x: 89%;
+  --h: 13px;
+  --dur: 1.12s;
+  --delay: 0.65s;
+}
+.rain-drop:nth-child(17) {
+  --x: 93%;
+  --h: 17px;
+  --dur: 0.79s;
+  --delay: 0.75s;
+}
+.rain-drop:nth-child(18) {
+  --x: 97%;
+  --h: 11px;
+  --dur: 0.98s;
+  --delay: 0.9s;
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(130px);
+    opacity: 0;
+  }
+}
+
+@keyframes mistPulse {
+  0% {
+    opacity: 0.5;
+    height: 22px;
+  }
+  100% {
+    opacity: 1;
+    height: 32px;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    width: 20px;
+    height: 6px;
+    opacity: 0.9;
+  }
+  100% {
+    width: 120px;
+    height: 22px;
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   ☀️ LIGHT RAY EFFECT — Light Intensity
+   Spinning sun rays + radial burst glow
+   ============================================================ */
+
+.effect-light-container {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 90px;
+  height: 90px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Core glow disc */
+.effect-light-container::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(253, 224, 71, 0.95) 0%,
+    rgba(245, 158, 11, 0.6) 50%,
+    transparent 75%
+  );
+  animation: coreFlicker 0.9s ease-in-out infinite alternate;
+}
+
+/* Outer halo */
+.effect-light-container::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(253, 224, 71, 0.25) 0%,
+    transparent 70%
+  );
+  animation: haloPulse 1.4s ease-in-out infinite alternate;
+}
+
+.light-rays {
+  position: absolute;
+  inset: 0;
+  animation: raysRotate 6s linear infinite;
+}
+
+.light-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 2.5px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(to right, rgba(253, 224, 71, 0.9), transparent);
+  border-radius: 2px;
+  transform: rotate(var(--angle)) translateY(-50%);
+}
+
+/* 12 rays evenly distributed */
+.light-ray:nth-child(1) {
+  --angle: 0deg;
+}
+.light-ray:nth-child(2) {
+  --angle: 30deg;
+}
+.light-ray:nth-child(3) {
+  --angle: 60deg;
+}
+.light-ray:nth-child(4) {
+  --angle: 90deg;
+}
+.light-ray:nth-child(5) {
+  --angle: 120deg;
+}
+.light-ray:nth-child(6) {
+  --angle: 150deg;
+}
+.light-ray:nth-child(7) {
+  --angle: 180deg;
+}
+.light-ray:nth-child(8) {
+  --angle: 210deg;
+}
+.light-ray:nth-child(9) {
+  --angle: 240deg;
+}
+.light-ray:nth-child(10) {
+  --angle: 270deg;
+}
+.light-ray:nth-child(11) {
+  --angle: 300deg;
+}
+.light-ray:nth-child(12) {
+  --angle: 330deg;
+}
+
+/* Wide soft glow spill over the whole card */
+.light-spill {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 90% at 88% 50%,
+    rgba(253, 224, 71, 0.28) 0%,
+    transparent 70%
+  );
+  animation: spillPulse 1.6s ease-in-out infinite alternate;
+  border-radius: 16px;
+}
+
+@keyframes raysRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes coreFlicker {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes haloPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+@keyframes spillPulse {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}

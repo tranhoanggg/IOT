@@ -1,0 +1,179 @@
+.device-control-bar {
+  width: 397px;
+  min-height: 382px;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.control-header {
+  margin-bottom: 24px;
+}
+.control-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.devices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.device-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.device-item:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.device-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dev-icon {
+  width: 28px;
+  height: 28px;
+  transition: color 0.3s;
+}
+.device-name {
+  font-size: 16px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.switch-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 40px;
+  justify-content: flex-end;
+}
+.switch-status {
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  position: absolute;
+  top: -8px;
+  text-align: center;
+}
+.switch-status.active {
+  color: #10b981;
+}
+.switch-status.inactive {
+  color: #64748b;
+}
+.switch-status.processing {
+  color: #ef4444;
+}
+
+.spinner-placeholder {
+  width: 44px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(239, 68, 68, 0.2);
+  border-top-color: #ef4444;
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.control-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  appearance: none;
+  background: #cbd5e1;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  outline: none;
+}
+.control-switch:checked {
+  background: #10b981;
+}
+.control-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.control-switch:checked::after {
+  transform: translateX(20px);
+}
+
+/* ==== HIỆU ỨNG ĐỘNG CHO ICON ==== */
+@keyframes spin-fast {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-slow {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-fast {
+  animation: spin-fast 1s linear infinite;
+}
+.spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+.glow-yellow {
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+}
+.glow-blue {
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.6));
+}
+
+.recharts-legend-wrapper {
+  top: 0 !important;
+  display: flex;
+  justify-content: center;
+}
+
+.recharts-default-legend {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}

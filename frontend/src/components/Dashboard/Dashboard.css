@@ -1,0 +1,14 @@
+.dashboard-cards-container {
+  width: 1241px;
+  margin: 32px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.dashboard-bottom-row {
+  display: flex;
+  gap: 25px;
+  margin: 25px auto 0;
+  width: 1241px;
+}
